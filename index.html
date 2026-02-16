@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Page 💖</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+    overflow:hidden;
+    position:relative;
+}
+
+/* floating hearts */
+body::before{
+    content:"❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️ ❤️";
+    position:absolute;
+    font-size:25px;
+    top:-10%;
+    left:0;
+    width:100%;
+    animation: float 10s linear infinite;
+    opacity:0.3;
+}
+
+@keyframes float{
+    0%{transform: translateY(0);}
+    100%{transform: translateY(110vh);}
+}
+
+.container{
+    text-align:center;
+    color:white;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+h1{
+    font-size:40px;
+    margin-bottom:30px;
+}
+
+.buttons{
+    display:flex;
+    gap:20px;
+    justify-content:center;
+    position:relative;
+}
+
+button{
+    padding:15px 35px;
+    font-size:18px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    background:white;
+    color:#ff4b7d;
+    transition:0.3s;
+    position:relative;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+#runBtn{
+    position:absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Chl chiknii dikha 😜</h1>
+
+    <div class="buttons">
+        <button>Acha thk hai dikha rhi hoon</button>
+        <button id="runBtn">Nhi dikha rhi 😏</button>
+    </div>
+</div>
+
+<script>
+const runBtn = document.getElementById("runBtn");
+
+runBtn.addEventListener("mouseover", function() {
+    const x = Math.random() * (window.innerWidth - runBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - runBtn.offsetHeight);
+
+    runBtn.style.position = "fixed";
+    runBtn.style.left = x + "px";
+    runBtn.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
